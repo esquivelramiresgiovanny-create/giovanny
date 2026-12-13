@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taquería El Güero - Menú Digital</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8ee;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+        .header {
+            text-align: center;
+            background: #e63946;
+            color: white;
+            padding: 30px 15px;
+            border-radius: 15px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+        }
+        .categoria {
+            background: #ffbe0b;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .card {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            margin: 0;
+        }
+        .card p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .precio {
+            background: #06d6a0;
+            color: white;
+            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>🌮 Taquería El Güero</h1>
+            <p>Menú Digital - ¡Pide y recoge!</p>
+            <p>📍 Nezahualcóyotl, Edo. Mex. | 📞 55-0000-0000</p>
+        </div>
+
+        <div class="categoria">🌮 Tacos</div>
+        {% for item in menu %}
+            {% if item.categoria == 'Tacos' %}
+            <div class="card">
+                <div>
+                    <h3>{{ item.emoji }} {{ item.nombre }}</h3>
+                    <p>{{ item.descripcion }}</p>
+                </div>
+                <div class="precio">${{ item.precio }}</div>
+            </div>
+            {% endif %}
+        {% endfor %}
+
+        <div class="categoria">🥤 Bebidas</div>
+        {% for item in menu %}
+            {% if item.categoria == 'Bebidas' %}
+            <div class="card">
+                <div>
+                    <h3>{{ item.emoji }} {{ item.nombre }}</h3>
+                    <p>{{ item.descripcion }}</p>
+                </div>
+                <div class="precio">${{ item.precio }}</div>
+            </div>
+            {% endif %}
+        {% endfor %}
+
+        <div class="categoria">🍮 Postres</div>
+        {% for item in menu %}
+            {% if item.categoria == 'Postres' %}
+            <div class="card">
+                <div>
+                    <h3>{{ item.emoji }} {{ item.nombre }}</h3>
+                    <p>{{ item.descripcion }}</p>
+                </div>
+                <div class="precio">${{ item.precio }}</div>
+            </div>
+            {% endif %}
+        {% endfor %}
+
+        <p class="footer">Hecho con Django - Proyecto Escolar</p>
+
+    </div>
+</body>
+</html>
